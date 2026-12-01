@@ -49,7 +49,7 @@ jobs:
           echo "::error::$(grep -a -A4 'failing tests' test-output.txt | head -c 2000 | tr -d '\r' | tr '\n' ' ' | sed 's/::/;;/g')"
       - name: Upload test output
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-output-node-${{ matrix.node }}
           path: test-output.txt
